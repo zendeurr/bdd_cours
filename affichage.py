@@ -45,14 +45,10 @@ def creer_team_panel(equipe):
     return col_team
 
 
-def creer_text_monstre(monstre):
-    return f"{monstre['name']} - HP: {monstre['hp']}"
-
-
-def creer_monstre_panel(monstre):
+def creer_monstre_panel(monstres):
 #   ecrire une ligne par monstre, comme pour l'equipe
-    text_monstre = creer_text_monstre(monstre)
-    col_monstre = Panel(text_monstre, title="🔴 Monstre",
+    text_monstre = creer_text_equipe(monstres)
+    col_monstre = Panel(text_monstre, title="🔴 Monstres",
                         border_style="red", expand=True)
     return col_monstre
 
@@ -73,7 +69,7 @@ def afficher_evenements(player, evenements):
 
         team = creer_team_panel(evenement["team"])
 #       creer le panneau avec tous les monstres
-        monster = creer_monstre_panel(evenement["monster"])
+        monster = creer_monstre_panel(evenement["monsters"])
         infos = creer_infos_panel(evenement)
         console.print(titre_tour)
         console.print(Columns([team, infos, monster]))
@@ -90,3 +86,9 @@ def afficher_scores(scores):
     for score in scores:
         print(f"{score['player_name']} : {score['waves']}")
     sleep(0.5)
+
+
+# Attendre que le joueur appuie sur Entree
+def attendre_entree():
+#   afficher un message et attendre la touche Entree
+    input("Appuyez sur Entree pour continuer...")

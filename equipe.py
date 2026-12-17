@@ -1,6 +1,7 @@
-from base_de_donnees import recuperer_persos_db
+from affichage import create_perso_message
+from base_de_donnees import recuperer_equipements_db, recuperer_persos_db
 from constantes import TEAM_SIZE
-from saisie import get_perso_choice
+from saisie import error_message_choice, get_perso_choice, get_valid_choice
 
 
 #               Creer une equipe
@@ -34,20 +35,37 @@ def est_equipe_complete(equipe):
 
 
 # Choisir un equipement
+def choisir_equipement(perso, equipements):
 #   construire les textes a afficher pour les equipements
+    textes = [create_perso_message(equipement) for equipement in equipements]
 #   construire le message avec le nom du personnage a equiper
+    message = f"Choisissez un equipement pour {perso['name']} :"
 #   recuperer un choix valide
+    choix = get_valid_choice(message, textes, error_message_choice)
 #   retourner l'equipement choisi
+    return equipements[choix - 1]
 
 
 # Equiper un personnage
+def equiper_personnage(perso, equipement):
 #   ajouter l'attaque de l'equipement a l'attaque du personnage
+    perso["attack"] += equipement["attack"]
 #   ajouter la defense de l'equipement a la defense du personnage
+    perso["defense"] += equipement["defense"]
 #   ajouter les PV de l'equipement aux PV du personnage
+    perso["hp"] += equipement["hp"]
 
 
 # Equiper l'equipe
+def equiper_equipe(db, equipe):
 #   recuperer les equipements
+    equipements = recuperer_equipements_db(db)
+#   si la base ne contient aucun equipement, ne rien faire
+    if not equipements:
+        return
 #   pour chaque personnage de l'equipe
+    for perso in equipe:
 #       choisir un equipement
+        equipement = choisir_equipement(perso, equipements)
 #       equiper le personnage avec cet equipement
+        equiper_personnage(perso, equipement)
